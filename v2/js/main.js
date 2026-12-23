@@ -141,7 +141,7 @@
     }
   });
 
-  // intro: letters rise from behind the plant, plant settles, sky eases in
+  // intro: letters rise from behind the substation, substation settles, sky eases in
   var word = $('#heroWord');
   if (word) {
     var txt = word.textContent;
@@ -151,11 +151,10 @@
   }
   gsap.from('.d--plant img', { y: 90, opacity: 0, duration: 2, ease: 'expo.out', delay: 0.05 });
   gsap.from('.d--sky img', { scale: 1.35, duration: 2.6, ease: 'expo.out' });
-  gsap.from('.d--fg img', { opacity: 0, duration: 1.6, delay: 0.9, stagger: 0.2 });
 
   // copy drifts out as the scene recedes
   gsap.to('.hero__copy', { y: -90, opacity: 0, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '70% top', scrub: true } });
-  gsap.to('.hero__strip, .hero__ar', { opacity: 0, ease: 'none', scrollTrigger: { trigger: hero, start: '20% top', end: '60% top', scrub: true } });
+  gsap.fromTo('.hero__strip, .hero__ar', { opacity: 1 }, { opacity: 0, ease: 'none', immediateRender: false, scrollTrigger: { trigger: hero, start: '20% top', end: '60% top', scrub: true } });
 
   /* ----- embers ----- */
   (function sparks() {
